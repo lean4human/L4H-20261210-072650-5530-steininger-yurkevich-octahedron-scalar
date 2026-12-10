@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Coincident columns, zero columns and non-extreme projected vertices are allowed by the set and convex hull, covering four-vertex and six-vertex shadows.",
+      "clause": "octahedron-shadow",
+      "conclusion": "The Lean shadow is the entire filled planar image of the specified octahedron, as described on paper pages 1 and 2.",
+      "definitions": "By linearity of projection, the image of the convex hull of the six signed unit vectors is the convex hull of the signed matrix columns. WithLp.toLp uses the Euclidean norm.",
+      "dependencies": "The target uses Mathlib real matrices, EuclideanSpace, WithLp and convexHull. Image of convex hull under a linear map gives the mathematical correspondence.",
+      "hypotheses": "The octahedron is fixed with its six unit-coordinate vertices in real three-dimensional space. Row orthonormality is imposed in the projection-value set.",
+      "nonvacuity": "Every shadow contains the origin because it contains each signed column pair and their midpoint. A coordinate-plane projection provides an admissible example.",
+      "quantifiers": "The vertex index ranges over all three coordinates and the disjunction takes both signs for each index. The matrix argument ranges over real two-by-three matrices.",
+      "scope_and_credit": "Steininger and Yurkevich specify these vertices on page 1 and their signed projected columns on page 2. The normalized octahedron is the same fixed shape.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All orthonormal frames are included, including reflected frames and coordinate-aligned projections. There is no restriction to a generic direction or a hexagonal image.",
+      "clause": "projection-domain",
+      "conclusion": "Every orthogonal projection in the paper contributes its scalar value, and each matrix used in Lean represents an orthogonal projection in planar coordinates.",
+      "definitions": "The product M * M.transpose is a two-by-two matrix, and 1 in this matrix type is the identity matrix. Thus its entries express unit row norms and perpendicular rows.",
+      "dependencies": "The definition uses ordinary Mathlib matrix multiplication and transpose and the already specified Euclidean shadow and scalar-value functions.",
+      "hypotheses": "The equation M Mᵀ = I₂ is exactly the paper page 2 condition for orthogonal projection to a plane in an orthonormal frame. It guarantees rank two.",
+      "nonvacuity": "The matrix with rows (1,0,0) and (0,1,0) satisfies the identity equation, so the projection-value set contains a real scalar value.",
+      "quantifiers": "For each real number r membership is existence of any real two-by-three matrix M with the displayed row equation and scalar value equal to r. Both extrema use this full image set.",
+      "scope_and_credit": "Paper page 2 explicitly represents any orthogonal projection by these matrices. This quantifier also matches the fixed upstream IsProjection.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even if some projected vertices coincide or lie inside the projected hull, the distance over the full convex hull agrees with the geometric diameter.",
+      "clause": "diameter",
+      "conclusion": "The Lean term equals the Euclidean largest distance of two points of the shadow, the diameter introduced on paper page 4 and used on page 8.",
+      "definitions": "Metric.diam uses the metric of EuclideanSpace ℝ (Fin 2). Each projection shadow is already a convex hull, so taking convex hull again preserves that set.",
+      "dependencies": "The relevant Mathlib metric is the Euclidean L2 metric, and convexHull and Metric.diam supply the usual compact convex-set diameter.",
+      "hypotheses": "Each actual P is a compact convex polygon because it is the convex hull of finitely many points in the real plane. Its diameter is finite.",
+      "nonvacuity": "The shadow is nonempty and compact. An orthonormal-row matrix has rank two, so it projects the octahedron to a genuinely two-dimensional polygon.",
+      "quantifiers": "Diameter concerns the distances between all pairs of points of the planar convex shadow, for each projection admitted by the matrix equation.",
+      "scope_and_credit": "The paper defines Diam on page 4 and computes it in Lemma 6, with the convex-hull interpretation justified on page 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequality includes points on the square boundary. Enlarging any such square by a positive amount yields a strict fit, so the infimum equals the strict-fit infimum.",
+      "clause": "square-side",
+      "conclusion": "This set consists of all admissible enclosing-square side lengths. Its real infimum is used as s(P) in octahedronScalarValue.",
+      "definitions": "The absolute coordinate inequalities describe the inverse image of a closed axis-aligned square under a rotation about the chosen center. SO(2) realizes every unoriented square position.",
+      "dependencies": "Matrix.specialOrthogonalGroup supplies planar rotations, and p - t supplies translations. Mathlib real absolute values express the two coordinate bounds.",
+      "hypotheses": "Side length is nonnegative. The paper defines fitting using a direct isometry on page 1, and its page 8 square side is optimized over all such fits.",
+      "nonvacuity": "Every projected hull is bounded and nonempty, hence one sufficiently large axis-aligned square centered at the origin encloses it. The length set is bounded below by zero.",
+      "quantifiers": "For each candidate side length there must exist a common planar rotation R and a common center t such that both coordinates of every point of P satisfy the half-side bound.",
+      "scope_and_credit": "The smallest-square functional is the box symbol introduced by Steininger and Yurkevich on page 8. The manuscript uses the equivalent infimum notation s(P).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero length is included as a possible real length but cannot contain a full rank planar octahedral shadow. Enlarging a weak enclosure handles equality on its boundary.",
+      "clause": "orientation-and-closure",
+      "conclusion": "The strict enclosure lengths form a subset of the weak enclosure lengths. Any weak length l yields strict enclosure length l plus any positive epsilon, giving equal infima.",
+      "definitions": "The paper direct isometries consist of rotations and translations. The formula rotates p minus the square center into two orthogonal square coordinates.",
+      "dependencies": "This reasoning uses the geometric meaning of rotations, real absolute values and the order definition of infimum. The upstream squareSide uses the same weak enclosure set.",
+      "hypotheses": "The allowed rotations cover every geometric square orientation because a reflected square has a rotated copy with the same set of points.",
+      "nonvacuity": "Nonempty bounded shadows give weak and strict enclosures of finite positive length, and their length sets both have zero as a lower bound.",
+      "quantifiers": "The existential rotation and translation precede the universal point and coordinate quantifiers. The same enclosure therefore contains every point of the shadow.",
+      "scope_and_credit": "The distinction between fit and weak fit is defined on paper page 1. The infimum convention preserves the optimized side length in the page 8 conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diameter and the optimized square length are finite nonnegative quantities for every compact shadow. No separate attainment hypothesis is required.",
+      "clause": "scalar-weight",
+      "conclusion": "The term is precisely the scalar o(P) defined after Proposition 8 on paper page 8, with the same addition and weighting.",
+      "definitions": "The real constant (23 : ℝ) / 10 is exactly the rational 2.3, multiplied by the real square-side infimum and added to the Euclidean diameter.",
+      "dependencies": "The scalar definition depends on the preceding shadow, enclosing-length and metric definitions and the real-number infimum and rational arithmetic.",
+      "hypotheses": "The particular coefficient 23/10 is fixed in the source conjecture. The target uses every projection satisfying row orthonormality.",
+      "nonvacuity": "For every admissible projection both terms exist as finite real values. The projection set includes coordinate-plane projections, giving actual examples.",
+      "quantifiers": "For every projected planar set P the same fixed formula combines its diameter and enclosing square side infimum. The coefficient is independent of projection.",
+      "scope_and_credit": "The authors introduce the scalar on page 8 as an application of Proposition 8. The conjecture uses this one fixed positive weight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is included by the non-strict comparison. All coordinate and degenerate-vertex-count directions are covered by the matrix representation. Attainment of the extrema is unnecessary.",
+      "clause": "extremal-inequality",
+      "conclusion": "The target states the exact positive conjectural inequality with the same weak comparison, factor and ordering as the display on paper page 8. The known result has negated direction.",
+      "definitions": "The left term is the supremum of that real set and the right term is its infimum multiplied by the positive real number 3 times square root of 2 divided by 4.",
+      "dependencies": "Real sSup and sInf use the projection-value set. The fixed upstream result uses projection_values_bounds in lines 477–484 and two actual members in lines 488–491.",
+      "hypotheses": "Admissible matrices have orthonormal rows, so their entries have absolute value at most one and the projected hull lies in the coordinate square of side two. Both scalar extrema are finite.",
+      "nonvacuity": "The identity-row projection witnesses nonemptiness. Every projected hull lies in the square of side two, giving a uniform diameter bound of 2√2 and square-side bound of 2, and all values are nonnegative.",
+      "quantifiers": "Both extrema range over the same entire projection-value set, which contains precisely the scalar of each orthonormal-row real matrix projection.",
+      "scope_and_credit": "This is the paper page 8 conjecture posed by Jakob Steininger and Sergey Yurkevich. Theorem 1 on pages 1 and 6 establishes the Nieuwland number separately. TrureTuring supplies the refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "320311b5626ee41767861f6d6b367dbb75b0389fea4452afb6f9faf229a9888b",
+  "repository": "lean4human/L4H-20261210-072650-5530-steininger-yurkevich-octahedron-scalar",
+  "reviewer_operation": "site-review-2ejbw5OHTUxDiQN4Hhqy7WxpSS6V7Y0KwUA8T6ofSi8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete mathematical request is the unnumbered conjecture immediately after Proposition 8 on page 8. Reading pages 1–2, 4–5 and 8 verifies the normalization of the octahedron, all orthogonal projection matrices, Euclidean diameter, every square orientation and center, equivalence of weak and strict length infima, the fixed coefficient 23/10 and both extrema with factor 3√2/4. Frozen README excerpts and Target fragments cover these obligations. Theorem 1 and other independently posed questions in Section 3 have distinct targets. The upstream refutation addresses exactly the frozen positive inequality.",
+  "source_digest": "09a87055ff6004930c8b61b180f80d3e66ed98c5c606e082857f22b4fba8b934",
+  "target_id": "proposition"
+}

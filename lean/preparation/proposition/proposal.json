@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $O=\\operatorname{conv}\\{\\pm e_1,\\pm e_2,\\pm e_3\\}\\subset\\mathbb{R}^3$ be the regular octahedron, where $e_i$ are the standard basis vectors.",
+      "id": "octahedron-shadow",
+      "lean_fragment": "def octahedronScalarShadow (M : Matrix (Fin 2) (Fin 3) ℝ) :\n    Set (EuclideanSpace ℝ (Fin 2)) :=\n  convexHull ℝ {p | ∃ j : Fin 3,\n    p = WithLp.toLp 2 (Matrix.col M j) ∨ p = -(WithLp.toLp 2 (Matrix.col M j))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each projection is given by a real $2\\times 3$ matrix $M$ with $MM^{\\mathsf T}=I_2$. Its shadow is the convex hull of its signed columns.",
+      "id": "projection-domain",
+      "lean_fragment": "def octahedronScalarProjectionValues : Set ℝ :=\n  {r : ℝ | ∃ M : Matrix (Fin 2) (Fin 3) ℝ,\n    M * M.transpose = 1 ∧ r = octahedronScalarValue (octahedronScalarShadow M)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a planar projection $P$ of $O$, let $\\operatorname{Diam}(P)$ be its Euclidean diameter",
+      "id": "diameter",
+      "lean_fragment": "Metric.diam (convexHull ℝ P)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $s(P)$ be the infimum of the side lengths of squares containing $P$.",
+      "id": "square-side",
+      "lean_fragment": "def octahedronScalarEnclosingLengths (P : Set (EuclideanSpace ℝ (Fin 2))) : Set ℝ :=\n  {l : ℝ | 0 ≤ l ∧\n    ∃ R : Matrix.specialOrthogonalGroup (Fin 2) ℝ, ∃ t : EuclideanSpace ℝ (Fin 2),\n      ∀ p : EuclideanSpace ℝ (Fin 2), p ∈ P → ∀ i : Fin 2,\n        |(Matrix.mulVec (R : Matrix (Fin 2) (Fin 2) ℝ) (WithLp.ofLp (p - t))) i| ≤ l / 2}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The enclosing squares may have any orientation and center in the plane. The infimum is the same for closed squares and for squares whose interiors contain $P$, since a closed enclosure can be enlarged about its center.",
+      "id": "orientation-and-closure",
+      "lean_fragment": "∃ R : Matrix.specialOrthogonalGroup (Fin 2) ℝ, ∃ t : EuclideanSpace ℝ (Fin 2),\n      ∀ p : EuclideanSpace ℝ (Fin 2), p ∈ P → ∀ i : Fin 2,\n        |(Matrix.mulVec (R : Matrix (Fin 2) (Fin 2) ℝ) (WithLp.ofLp (p - t))) i| ≤ l / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $o(P)=\\operatorname{Diam}(P)+\\frac{23}{10}s(P)$.",
+      "id": "scalar-weight",
+      "lean_fragment": "noncomputable def octahedronScalarValue (P : Set (EuclideanSpace ℝ (Fin 2))) : ℝ :=\n  Metric.diam (convexHull ℝ P) + (23 : ℝ) / 10 * sInf (octahedronScalarEnclosingLengths P)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With both extrema taken over all orthogonal projections $\\pi:\\mathbb{R}^3\\to\\mathbb{R}^2$, does the following inequality hold?\n\n$$\\sup_{\\pi} o(\\pi(O)) \\le \\frac{3\\sqrt{2}}{4}\\inf_{\\pi} o(\\pi(O))$$",
+      "id": "extremal-inequality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  sSup octahedronScalarProjectionValues ≤\n    (3 * Real.sqrt 2 / 4) * sInf octahedronScalarProjectionValues",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4d210d7750cf2aac468a661907a27af8f808b5d1",
+  "reading": {
+    "en": {
+      "contribution": "The target captures the entire geometric inequality over orthonormal-row projections, using the Euclidean diameter and the infimum over all oriented and translated square enclosures. The fixed TrureTuring result gives a refutation of this scalar conjecture.",
+      "credit": "Jakob Steininger and Sergey Yurkevich posed the unnumbered conjecture in Section 3, page 8 of arXiv:2609.10788v1 (2026). TrureTuring’s fixed declaration at commit 1161e97e2525bf5f234321685d4420c8c52f30a4 is credited for refuting it.",
+      "motivation": "Proposition 8 on page 8 bounds a polyhedron’s Nieuwland number using the range of a samurai function. The authors conjecture that their diameter-plus-square functional would supply a second proof of the octahedron’s known Nieuwland number.",
+      "statement": "Let $O=\\operatorname{conv}\\{\\pm e_1,\\pm e_2,\\pm e_3\\}\\subset\\mathbb{R}^3$ be the regular octahedron, where $e_i$ are the standard basis vectors. For a planar projection $P$ of $O$, let $\\operatorname{Diam}(P)$ be its Euclidean diameter and let $s(P)$ be the infimum of the side lengths of squares containing $P$. Set $o(P)=\\operatorname{Diam}(P)+\\frac{23}{10}s(P)$. With both extrema taken over all orthogonal projections $\\pi:\\mathbb{R}^3\\to\\mathbb{R}^2$, does the following inequality hold?\n\n$$\\sup_{\\pi} o(\\pi(O)) \\le \\frac{3\\sqrt{2}}{4}\\inf_{\\pi} o(\\pi(O))$$",
+      "title": "Steininger–Yurkevich conjecture on the diameter and enclosing square of octahedral projections"
+    },
+    "zh": {
+      "contribution": "形式化目标完整保留所有行正交归一矩阵所表示的投影、欧氏直径及任意中心和取向的外接正方形边长下确界。TrureTuring 的固定 Lean 声明给出该标量猜想的否证。",
+      "credit": "Jakob Steininger 与 Sergey Yurkevich 在 arXiv:2609.10788v1（2026）第3节第8页提出未编号猜想。TrureTuring 固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 中的 result 声明给出否证。",
+      "motivation": "论文第8页命题8用 samurai function 在所有投影上的取值范围控制 Nieuwland 数的上界。作者希望所提出的直径与外接正方形边长加权和能给出正八面体已知 Nieuwland 数的另一证明。",
+      "statement": "设 $O=\\operatorname{conv}\\{\\pm e_1,\\pm e_2,\\pm e_3\\}\\subset\\mathbb{R}^3$ 为正八面体，其中 $e_i$ 为标准基向量。对 $O$ 的平面投影 $P$，以 $\\operatorname{Diam}(P)$ 表示其欧氏直径，以 $s(P)$ 表示所有包含 $P$ 的正方形边长的下确界。令 $o(P)=\\operatorname{Diam}(P)+\\frac{23}{10}s(P)$。若两处确界均遍历所有正交投影 $\\pi:\\mathbb{R}^3\\to\\mathbb{R}^2$，下式是否成立？\n\n$$\\sup_{\\pi} o(\\pi(O)) \\le \\frac{3\\sqrt{2}}{4}\\inf_{\\pi} o(\\pi(O))$$",
+      "title": "Steininger–Yurkevich 正八面体投影的直径与外接正方形边长加权和猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-072650-5530-steininger-yurkevich-octahedron-scalar",
+  "review_scope": {
+    "boundary_cases": "Closed enclosures and strictly containing squares have equal side-length infima by positive enlargement. All projection directions, including coincident or non-extreme projected vertices, are represented. A weak inequality allows equality.",
+    "correspondence": {
+      "conclusion": "The positive proposition compares the supremum of all scalar values with 3√2/4 times their infimum using ≤, precisely as written in the original display.",
+      "correspondence": "Signed columns generate the convex shadow by linearity. Euclidean metric diameter, the two absolute coordinate enclosure inequalities, real weighting and real extrema agree with the corresponding paper definitions.",
+      "definitions": "Paper pages 1 and 2 give the octahedral vertices and row-orthonormal projection matrices. Pages 4–5 define diameter. Page 8 defines the enclosing-square functional and weighted scalar.",
+      "hypotheses": "All real two-by-three projection matrices satisfy M Mᵀ = I₂. Any planar rotation and center may be used to enclose each shadow. The fixed octahedron has the six signed standard basis vectors.",
+      "reviewer": "site-review-2ejbw5OHTUxDiQN4Hhqy7WxpSS6V7Y0KwUA8T6ofSi8",
+      "scope": "This is the unnumbered scalar conjecture of page 8. Separate results and questions in the paper include Theorem 1, the Nieuwland number conjectures, orthogonal matrix minimax conjectures, and constant samurai functions.",
+      "source_statement": "Paper Section 3, page 8, paragraph following Proposition 8, states the conjectural upper-to-lower extremal inequality for the diameter plus 23/10 times smallest enclosing square side."
+    },
+    "dependencies": "The frozen target imports Mathlib only. The independently reviewed Solution.lean uses the corresponding upstream definitions and public result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. The upstream file records an explicit bounded projection-value set and two admissible witnesses.",
+    "domains": "The octahedron is in real three-space, the filled projected polygons lie in real two-dimensional Euclidean space, square sides and scalar values are real numbers, and the extrema range over the full orthonormal-row matrix family.",
+    "nonvacuity": "A coordinate-plane projection exists. Every orthonormal-row matrix has entries of absolute value at most one, so its signed-column hull is contained in a square of side two. The square-length sets and scalar-value set are nonempty and have the bounds needed for real infima and supremum.",
+    "preparer": "site-publication-4d210d7750cf2aac468a661907a27af8f808b5d1",
+    "reviewer": "site-review-2ejbw5OHTUxDiQN4Hhqy7WxpSS6V7Y0KwUA8T6ofSi8",
+    "source_sha256": "09a87055ff6004930c8b61b180f80d3e66ed98c5c606e082857f22b4fba8b934",
+    "target_digest": "78e351f9a1e9e981d6204d2b128cceed1ba0cc40dcbe8dd4c5cddcd2a34d915c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jakob Steininger",
+      "Sergey Yurkevich"
+    ],
+    "locator": "§3, “Remarks and discussion,” printed and PDF p. 8, the unnumbered displayed supremum–infimum inequality for o immediately after Proposition 8 and its proof. The orthonormal-row matrix description of projections is on p. 2.",
+    "path": "README.md",
+    "prior_credit": "Jakob Steininger and Sergey Yurkevich posed the scalar inequality in §3. TrureTuring’s fixed Lean declaration refutes that inequality. The value of the Nieuwland number is established in Theorem 1 of the paper.",
+    "revision": "4d210d7750cf2aac468a661907a27af8f808b5d1",
+    "sha256": "09a87055ff6004930c8b61b180f80d3e66ed98c5c606e082857f22b4fba8b934"
+  },
+  "source_digest": "09a87055ff6004930c8b61b180f80d3e66ed98c5c606e082857f22b4fba8b934",
+  "sources": {
+    "README.md": {
+      "sha256": "09a87055ff6004930c8b61b180f80d3e66ed98c5c606e082857f22b4fba8b934"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef octahedronScalarShadow (M : Matrix (Fin 2) (Fin 3) ℝ) :\n    Set (EuclideanSpace ℝ (Fin 2)) :=\n  convexHull ℝ {p | ∃ j : Fin 3,\n    p = WithLp.toLp 2 (Matrix.col M j) ∨ p = -(WithLp.toLp 2 (Matrix.col M j))}\n\ndef octahedronScalarEnclosingLengths (P : Set (EuclideanSpace ℝ (Fin 2))) : Set ℝ :=\n  {l : ℝ | 0 ≤ l ∧\n    ∃ R : Matrix.specialOrthogonalGroup (Fin 2) ℝ, ∃ t : EuclideanSpace ℝ (Fin 2),\n      ∀ p : EuclideanSpace ℝ (Fin 2), p ∈ P → ∀ i : Fin 2,\n        |(Matrix.mulVec (R : Matrix (Fin 2) (Fin 2) ℝ) (WithLp.ofLp (p - t))) i| ≤ l / 2}\n\nnoncomputable def octahedronScalarValue (P : Set (EuclideanSpace ℝ (Fin 2))) : ℝ :=\n  Metric.diam (convexHull ℝ P) + (23 : ℝ) / 10 * sInf (octahedronScalarEnclosingLengths P)\n\ndef octahedronScalarProjectionValues : Set ℝ :=\n  {r : ℝ | ∃ M : Matrix (Fin 2) (Fin 3) ℝ,\n    M * M.transpose = 1 ∧ r = octahedronScalarValue (octahedronScalarShadow M)}\n\ndef wishpool_target_prop : Prop :=\n  sSup octahedronScalarProjectionValues ≤\n    (3 * Real.sqrt 2 / 4) * sInf octahedronScalarProjectionValues\n",
+    "state": "preparing",
+    "target_digest": "78e351f9a1e9e981d6204d2b128cceed1ba0cc40dcbe8dd4c5cddcd2a34d915c"
+  },
+  "target_id": "proposition"
+}

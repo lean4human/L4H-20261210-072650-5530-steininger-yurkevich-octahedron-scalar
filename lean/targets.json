@@ -24,6 +24,30 @@
           "value": "由命题 8，若此不等式成立，即可用同一个标量在所有投影上的取值范围，另行证明正八面体的 Nieuwland 数上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Closed enclosures and strictly containing squares have equal side-length infima by positive enlargement. All projection directions, including coincident or non-extreme projected vertices, are represented. A weak inequality allows equality.",
+        "correspondence": {
+          "conclusion": "The positive proposition compares the supremum of all scalar values with 3√2/4 times their infimum using ≤, precisely as written in the original display.",
+          "correspondence": "Signed columns generate the convex shadow by linearity. Euclidean metric diameter, the two absolute coordinate enclosure inequalities, real weighting and real extrema agree with the corresponding paper definitions.",
+          "definitions": "Paper pages 1 and 2 give the octahedral vertices and row-orthonormal projection matrices. Pages 4–5 define diameter. Page 8 defines the enclosing-square functional and weighted scalar.",
+          "hypotheses": "All real two-by-three projection matrices satisfy M Mᵀ = I₂. Any planar rotation and center may be used to enclose each shadow. The fixed octahedron has the six signed standard basis vectors.",
+          "reviewer": "site-review-2ejbw5OHTUxDiQN4Hhqy7WxpSS6V7Y0KwUA8T6ofSi8",
+          "scope": "This is the unnumbered scalar conjecture of page 8. Separate results and questions in the paper include Theorem 1, the Nieuwland number conjectures, orthogonal matrix minimax conjectures, and constant samurai functions.",
+          "source_statement": "Paper Section 3, page 8, paragraph following Proposition 8, states the conjectural upper-to-lower extremal inequality for the diameter plus 23/10 times smallest enclosing square side."
+        },
+        "dependencies": "The frozen target imports Mathlib only. The independently reviewed Solution.lean uses the corresponding upstream definitions and public result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. The upstream file records an explicit bounded projection-value set and two admissible witnesses.",
+        "domains": "The octahedron is in real three-space, the filled projected polygons lie in real two-dimensional Euclidean space, square sides and scalar values are real numbers, and the extrema range over the full orthonormal-row matrix family.",
+        "evidence": {
+          "audit_sha256": "f3d7d3b0a79daf02b5b5d302b532021979dffb4a0fdc1e427473d3cf68b910e6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "320311b5626ee41767861f6d6b367dbb75b0389fea4452afb6f9faf229a9888b"
+        },
+        "nonvacuity": "A coordinate-plane projection exists. Every orthonormal-row matrix has entries of absolute value at most one, so its signed-column hull is contained in a square of side two. The square-length sets and scalar-value set are nonempty and have the bounds needed for real infima and supremum.",
+        "preparer": "site-publication-4d210d7750cf2aac468a661907a27af8f808b5d1",
+        "reviewer": "site-review-2ejbw5OHTUxDiQN4Hhqy7WxpSS6V7Y0KwUA8T6ofSi8",
+        "source_sha256": "09a87055ff6004930c8b61b180f80d3e66ed98c5c606e082857f22b4fba8b934",
+        "target_digest": "78e351f9a1e9e981d6204d2b128cceed1ba0cc40dcbe8dd4c5cddcd2a34d915c"
+      },
       "source": {
         "authors": [
           "Jakob Steininger",
@@ -35,7 +59,7 @@
         "revision": "4d210d7750cf2aac468a661907a27af8f808b5d1",
         "sha256": "09a87055ff6004930c8b61b180f80d3e66ed98c5c606e082857f22b4fba8b934"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "78e351f9a1e9e981d6204d2b128cceed1ba0cc40dcbe8dd4c5cddcd2a34d915c"
     }
   }
