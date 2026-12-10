@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-072650-5530-steininger-yurkevich-octahedron-scalar",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $O=\\operatorname{conv}\\{\\pm e_1,\\pm e_2,\\pm e_3\\}\\subset\\mathbb{R}^3$ be the regular octahedron, where $e_i$ are the standard basis vectors. For a planar projection $P$ of $O$, let $\\operatorname{Diam}(P)$ be its Euclidean diameter and let $s(P)$ be the infimum of the side lengths of squares containing $P$. Set $o(P)=\\operatorname{Diam}(P)+\\frac{23}{10}s(P)$. With both extrema taken over all orthogonal projections $\\pi:\\mathbb{R}^3\\to\\mathbb{R}^2$, does the following inequality hold?\n\n$$\\sup_{\\pi} o(\\pi(O)) \\le \\frac{3\\sqrt{2}}{4}\\inf_{\\pi} o(\\pi(O))$$",
+          "title": "Steininger–Yurkevich conjecture on the diameter and enclosing square of octahedral projections",
+          "value": "By Proposition 8, the inequality would give an alternative upper bound for the octahedron’s Nieuwland number using the range of a single scalar over all its shadows."
+        },
+        "zh": {
+          "statement": "设 $O=\\operatorname{conv}\\{\\pm e_1,\\pm e_2,\\pm e_3\\}\\subset\\mathbb{R}^3$ 为正八面体，其中 $e_i$ 为标准基向量。对 $O$ 的平面投影 $P$，以 $\\operatorname{Diam}(P)$ 表示其欧氏直径，以 $s(P)$ 表示所有包含 $P$ 的正方形边长的下确界。令 $o(P)=\\operatorname{Diam}(P)+\\frac{23}{10}s(P)$。若两处确界均遍历所有正交投影 $\\pi:\\mathbb{R}^3\\to\\mathbb{R}^2$，下式是否成立？\n\n$$\\sup_{\\pi} o(\\pi(O)) \\le \\frac{3\\sqrt{2}}{4}\\inf_{\\pi} o(\\pi(O))$$",
+          "title": "Steininger–Yurkevich 正八面体投影的直径与外接正方形边长加权和猜想",
+          "value": "由命题 8，若此不等式成立，即可用同一个标量在所有投影上的取值范围，另行证明正八面体的 Nieuwland 数上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jakob Steininger",
+          "Sergey Yurkevich"
+        ],
+        "locator": "§3, “Remarks and discussion,” printed and PDF p. 8, the unnumbered displayed supremum–infimum inequality for o immediately after Proposition 8 and its proof. The orthonormal-row matrix description of projections is on p. 2.",
+        "path": "README.md",
+        "prior_credit": "Jakob Steininger and Sergey Yurkevich posed the scalar inequality in §3. TrureTuring’s fixed Lean declaration refutes that inequality. The value of the Nieuwland number is established in Theorem 1 of the paper.",
+        "revision": "4d210d7750cf2aac468a661907a27af8f808b5d1",
+        "sha256": "09a87055ff6004930c8b61b180f80d3e66ed98c5c606e082857f22b4fba8b934"
+      },
+      "state": "preparing",
+      "target_digest": "78e351f9a1e9e981d6204d2b128cceed1ba0cc40dcbe8dd4c5cddcd2a34d915c"
+    }
+  }
 }
